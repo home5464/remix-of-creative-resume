@@ -47,7 +47,7 @@
     /* Animated CSS variables (updated by useAnimatedBackground hook) */
     --fontColor: oklch(21% 0 0);
     --artForeground: oklch(100% 0 0);
-    --highlightColor: #FF6B35;
+    --highlightColor: #172625;
   }
 
   body {
