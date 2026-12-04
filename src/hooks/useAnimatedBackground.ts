@@ -2,8 +2,8 @@ import { useRef, useCallback, useEffect } from "react";
 
 /**
  * Animated background hook inspired by Stripe's design.
- * The animated text color (--highlightColor) cycles smoothly through the four
- * dark swatches of the brand palette taken from the Adobe Color theme.
+ * The animated text color (--highlightColor) blends continuously through the
+ * four dark swatches of the brand palette taken from the Adobe Color theme.
  * The near-white swatch (#F0F2F2) is reserved for the background gradient.
  */
 
@@ -18,75 +18,84 @@ const PALETTE: Array<{ r: number; g: number; b: number }> = [
 // The near-white swatch, used only as the base tone of the background gradient.
 const LIGHT = { r: 240, g: 242, b: 242 }; // #F0F2F2
 
-// 20 steps of 240ms => ~4.8s per color, ~19.2s for a full text cycle.
-const STEPS_PER_COLOR = 20;
+// Seconds spent on each swatch => a full text cycle takes ~19s.
+const COLOR_SECONDS = 4.8;
 
-const lerp = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
+// The background drifts so slowly that updating it a few times per second is
+// plenty; the text color is refreshed on every animation frame instead.
+const BACKGROUND_UPDATE_MS = 90;
 
-const mix = (
-  a: { r: number; g: number; b: number },
-  b: { r: number; g: number; b: number },
-  t: number,
-) => ({
-  r: lerp(a.r, b.r, t),
-  g: lerp(a.g, b.g, t),
-  b: lerp(a.b, b.b, t),
+type RGB = { r: number; g: number; b: number };
+
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+// Ease in/out so the color rests on a swatch before blending into the next.
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+const mix = (a: RGB, b: RGB, t: number): RGB => ({
+  r: Math.round(lerp(a.r, b.r, t)),
+  g: Math.round(lerp(a.g, b.g, t)),
+  b: Math.round(lerp(a.b, b.b, t)),
 });
 
-const toRgb = (c: { r: number; g: number; b: number }) =>
-  `rgb(${c.r}, ${c.g}, ${c.b})`;
+const toRgb = (c: RGB) => `rgb(${c.r}, ${c.g}, ${c.b})`;
 
-/** Color at a given step of the text cycle, interpolated between swatches. */
-export function paletteColor(step: number) {
-  const total = PALETTE.length * STEPS_PER_COLOR;
-  const t = ((step % total) + total) % total;
-  const index = Math.floor(t / STEPS_PER_COLOR);
-  const f = (t % STEPS_PER_COLOR) / STEPS_PER_COLOR;
-  const from = PALETTE[index];
-  const to = PALETTE[(index + 1) % PALETTE.length];
-  return toRgb(mix(from, to, f));
+/** Fractional position in the palette cycle, 0 .. PALETTE.length. */
+function palettePosition(elapsed: number) {
+  const total = PALETTE.length * COLOR_SECONDS;
+  return (((elapsed % total) + total) % total) / COLOR_SECONDS;
+}
+
+/** Color at a fractional position of the palette cycle, eased between swatches. */
+export function paletteColorAt(position: number): RGB {
+  const index = Math.floor(position) % PALETTE.length;
+  const next = (index + 1) % PALETTE.length;
+  return mix(PALETTE[index], PALETTE[next], smoothstep(position - index));
 }
 
 /**
  * Background gradient stop: the near-white swatch tinted toward a palette
- * color. The tint strength drifts slowly so the background keeps breathing.
+ * color. Both the tint strength and the tinted color drift continuously.
  */
-function backgroundStop(step: number, index: number) {
-  const phase = step * 0.02 + (index * 2 * Math.PI) / 3;
-  const weight = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(phase)); // 8%..22%
-  const color = PALETTE[(Math.floor(step / STEPS_PER_COLOR) + index) % PALETTE.length];
-  return toRgb(mix(LIGHT, color, weight));
+function backgroundStop(position: number, elapsed: number, index: number) {
+  const phase = elapsed * 0.12 + (index * 2 * Math.PI) / 3;
+  const weight = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(phase));
+  const base = Math.floor(position) % PALETTE.length;
+  const tint = mix(
+    PALETTE[(base + index) % PALETTE.length],
+    PALETTE[(base + index + 1) % PALETTE.length],
+    smoothstep(position - Math.floor(position)),
+  );
+  return toRgb(mix(LIGHT, tint, weight));
 }
 
 export function useAnimatedBackground() {
-  const counterRef = useRef(0);
+  const startRef = useRef<number | null>(null);
+  const lastBackgroundRef = useRef(0);
   const rafRef = useRef<number | null>(null);
-  const lastUpdateRef = useRef(0);
 
   const animate = useCallback((timestamp: number) => {
-    // Update every 240ms
-    if (timestamp - lastUpdateRef.current >= 240) {
-      counterRef.current += 1;
-      const step = counterRef.current;
+    if (startRef.current === null) {
+      startRef.current = timestamp;
+      document.body.style.setProperty("--fontColor", "hsl(190deg, 30%, 10%)");
+    }
 
-      // Background: the light swatch, tinted toward the dark palette colors
-      const color1 = backgroundStop(step, 0);
-      const color2 = backgroundStop(step, 1);
-      const color3 = backgroundStop(step, 2);
-      const gradient = `linear-gradient(20deg, ${color1}, ${color2}, ${color3})`;
+    const elapsed = (timestamp - startRef.current) / 1000;
+    const position = palettePosition(elapsed);
+    const { body } = document;
 
-      // Animated text color follows the four dark swatches
-      const highlightColor = paletteColor(step);
-      const fontColor = `hsl(190deg, 30%, 10%)`;
+    // Animated text color: blended on every frame, so there are no visible steps.
+    body.style.setProperty("--highlightColor", toRgb(paletteColorAt(position)));
 
-      // Update CSS variables on body
-      const { body } = document;
-      body.style.backgroundImage = gradient;
-      body.style.setProperty("--fontColor", fontColor);
+    // Background gradient: refreshed a few times per second.
+    if (timestamp - lastBackgroundRef.current >= BACKGROUND_UPDATE_MS) {
+      const color1 = backgroundStop(position, elapsed, 0);
+      const color2 = backgroundStop(position, elapsed, 1);
+      const color3 = backgroundStop(position, elapsed, 2);
+
+      body.style.backgroundImage = `linear-gradient(20deg, ${color1}, ${color2}, ${color3})`;
       body.style.setProperty("--artForeground", color2);
-      body.style.setProperty("--highlightColor", highlightColor);
-
-      lastUpdateRef.current = timestamp;
+      lastBackgroundRef.current = timestamp;
     }
 
     rafRef.current = requestAnimationFrame(animate);
