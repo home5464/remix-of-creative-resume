@@ -59,7 +59,8 @@ export function paletteColorAt(position: number): RGB {
  */
 function backgroundStop(position: number, elapsed: number, index: number) {
   const phase = elapsed * 0.12 + (index * 2 * Math.PI) / 3;
-  const weight = 0.08 + 0.14 * (0.5 + 0.5 * Math.sin(phase));
+  // Keep the tint very light so #F0F2F2 stays clearly visible as the base tone.
+  const weight = 0.07 * (0.5 + 0.5 * Math.sin(phase));
   const base = Math.floor(position) % PALETTE.length;
   const tint = mix(
     PALETTE[(base + index) % PALETTE.length],
