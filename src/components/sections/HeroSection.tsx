@@ -34,11 +34,13 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <img
-            src={personalInfo.avatar}
-            alt={personalInfo.name}
-            className="w-24 h-16 md:w-48 md:h-32 object-cover border-2 md:border-8 border-orange rounded-full"
-          />
+          <div className="w-24 h-16 md:w-48 md:h-32 overflow-hidden rounded-full border-2 md:border-8 border-orange">
+            <img
+              src={personalInfo.avatar}
+              alt={personalInfo.name}
+              className="h-full w-full object-cover scale-[1.72] origin-[37%_34%]"
+            />
+          </div>
         </motion.div>
       </div>
 
