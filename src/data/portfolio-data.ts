@@ -17,10 +17,7 @@ import type {
 export const personalInfo: PersonalInfo = {
   name: "LOUIS GÖLLNER",
   title: "JOURNALIST",
-  location: { city: "Brooklyn, New York", country: "USA" },
-  website: "www.mayachen.co",
-  email: "hello@mayachen.co",
-  phone: "347-555-0192",
+  location: { city: "Leipzig, DE", country: "DE" },
   avatar: portraitAsset.url,
   bio: "I help brands find their voice and audiences find connection. With over a decade of experience at the intersection of strategy and storytelling, I partner with visionary founders, cultural institutions, and creative teams to build meaningful brands that resonate deeply and drive lasting impact.",
   skills: "Brand Strategy, Creative Direction, Visual Identity, Storytelling, Campaign Development, Art Direction, Content Strategy, Workshop Facilitation, Trend Forecasting, Cultural Insights, Client Relations, Cross-functional Leadership",

@@ -7,9 +7,6 @@ export interface PersonalInfo {
   name: string;
   title: string;
   location: { city: string; country: string };
-  website: string;
-  email: string;
-  phone: string;
   avatar: string;
   bio: string;
   skills: string;

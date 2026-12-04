@@ -4,14 +4,13 @@ import { motion } from "framer-motion";
 /**
  * HeroSection Component
  * Resume-style header with 3 rows:
- * Row 1: Photo (left) | First name (right)
- * Row 2: Last name (left) | Contact info (right)
- * Row 3: Job title (left, orange) | Website/Social (right)
+ * Row 1: First name (left) | Photo (right)
+ * Row 2: Location (left) | Last name (right)
+ * Row 3: Job title (left, orange)
  */
 export default function HeroSection() {
   // Split name into first and last
   const [firstName, lastName] = personalInfo.name.split(" ");
-  const phone = personalInfo.phone;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-8 md:px-12 py-16">
@@ -52,28 +51,16 @@ export default function HeroSection() {
         className="h-px bg-black origin-left mb-8"
       />
 
-      {/* Row 2: Contact Info | Last Name */}
+      {/* Row 2: Location | Last Name */}
       <div className="flex flex-row justify-between items-center gap-4 md:gap-8 mb-6 md:mb-8">
-        {/* Left: Contact Info */}
+        {/* Left: Location */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-col space-y-0.5 md:space-y-1 text-xs md:text-base text-orange text-left font-['Rubik']"
+          className="text-xs md:text-base text-orange text-left font-['Rubik']"
         >
-          <a
-            href={`tel:${phone}`}
-            className="hover:opacity-80 transition-opacity"
-          >
-            {phone}
-          </a>
           <div>{personalInfo.location.city}</div>
-          <a
-            href={`mailto:${personalInfo.email}`}
-            className="hover:opacity-80 transition-opacity"
-          >
-            {personalInfo.email}
-          </a>
         </motion.div>
 
         {/* Right: Last Name */}
@@ -96,7 +83,7 @@ export default function HeroSection() {
         className="h-px bg-black origin-left mb-8"
       />
 
-      {/* Row 3: Job Title | Website/Social */}
+      {/* Row 3: Job Title */}
       <div className="flex flex-row justify-between items-center gap-4 md:gap-8 mb-6 md:mb-8">
         {/* Left: Job Title */}
         <motion.div
@@ -107,24 +94,6 @@ export default function HeroSection() {
           <h2 className="text-[clamp(3rem,12vw,8rem)] font-bold leading-none tracking-tighter uppercase text-orange font-['Rubik']">
             {personalInfo.title}
           </h2>
-        </motion.div>
-
-        {/* Right: Website & Social */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-col space-y-0.5 md:space-y-1 text-xs md:text-base text-orange text-right font-['Rubik']"
-        >
-          <a
-            href={`https://${personalInfo.website}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:opacity-80 transition-opacity"
-          >
-            {personalInfo.website}
-          </a>
-          <div>@{personalInfo.website.split(".")[0]}</div>
         </motion.div>
       </div>
 
