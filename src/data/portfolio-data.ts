@@ -14,8 +14,8 @@ import type {
 // ===== Portfolio Data =====
 
 export const personalInfo: PersonalInfo = {
-  name: "Maya Chen",
-  title: "STRATEGIST",
+  name: "LOUIS GÖLLNER",
+  title: "JOURNALIST",
   location: { city: "Brooklyn, New York", country: "USA" },
   website: "www.mayachen.co",
   email: "hello@mayachen.co",
