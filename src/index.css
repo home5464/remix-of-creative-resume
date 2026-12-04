@@ -12,8 +12,9 @@
   --color-accent-mint-dark: oklch(65% 0.18 174);
   
   /* Semantic colors */
-  --color-primary: oklch(21% 0 0);
-  --color-primary-foreground: oklch(100% 0 0);
+  /* Primary = deep petrol green sampled from the brand banner */
+  --color-primary: oklch(30% 0.03 190);
+  --color-primary-foreground: oklch(98% 0.008 190);
   --color-secondary: oklch(96% 0 0);
   --color-secondary-foreground: oklch(21% 0 0);
   --color-accent: oklch(75% 0.14 174); /* Use mint as accent */
@@ -25,7 +26,7 @@
   --color-popover: oklch(100% 0 0);
   --color-popover-foreground: oklch(21% 0 0);
   --color-input: oklch(90% 0 0);
-  --color-ring: oklch(21% 0 0);
+  --color-ring: oklch(30% 0.03 190);
   
   /* Border Radius */
   --radius-sm: 0.25rem;
