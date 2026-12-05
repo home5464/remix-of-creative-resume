@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
  */
 
 function formatDateRange(start: string, end: string | null): string {
+  if (start === "2026-02" && !end) return "SEIT 02/2026";
   const startYear = start.split('-')[0];
   const endDisplay = end ? end.split('-')[0] : 'Present';
   return `${startYear} - ${endDisplay}`;
@@ -23,7 +24,7 @@ export default function ContentSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <h2 className="text-orange uppercase tracking-wide mb-8 font-['Rubik'] text-lg font-medium">
-            WORK EXPERIENCE
+            BERUFSERFAHRUNG
           </h2>
           {experience.map((job) => (
             <div key={job.id} className="grid grid-cols-[150px_1fr] gap-6 mb-8 last:mb-0">
@@ -55,7 +56,7 @@ export default function ContentSection() {
           {/* Education */}
           <div>
             <h3 className="text-orange uppercase tracking-wide mb-8 font-['Rubik'] text-lg font-medium">
-              EDUCATION
+              BILDUNG
             </h3>
             {education.map((edu) => (
               <div key={edu.id} className="grid grid-cols-[150px_1fr] gap-6 mb-8 last:mb-0">
@@ -77,7 +78,7 @@ export default function ContentSection() {
           {/* Languages */}
           <div>
             <h3 className="text-orange uppercase tracking-wide mb-8 font-['Rubik'] text-lg font-medium">
-              LANGUAGES
+              SPRACHEN
             </h3>
             {languages.map((lang) => (
               <div key={lang.language} className="grid grid-cols-[150px_1fr] gap-6 mb-8 last:mb-0">
