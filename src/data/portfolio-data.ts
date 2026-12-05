@@ -54,6 +54,36 @@ export const experience: Experience[] = [
     description: "Fünfmonatiges Praktikum in Redaktion, Social & Schnittbetreuung für die politische Talk-Sendung \"Caren Miosga\" (NDR) für die ARD. Außerdem 1 Monat bei beckground TV Social-Schnitt für \"Inas Nacht\" (NDR) und Redaktion & Produktionsassistent für \"Tietjen campt - Der Roadtrip 2024\" (NDR/SWR).",
     current: false,
   },
+  {
+    id: "exp-4",
+    company: "ARBEITGEBER",
+    role: "ROLLENBEZEICHNUNG",
+    location: "ORT",
+    startDate: "JJJJ",
+    endDate: "JJJJ",
+    description: "Platzhalter für die Beschreibung dieser Berufserfahrung.",
+    current: false,
+  },
+  {
+    id: "exp-5",
+    company: "ARBEITGEBER",
+    role: "ROLLENBEZEICHNUNG",
+    location: "ORT",
+    startDate: "JJJJ",
+    endDate: "JJJJ",
+    description: "Platzhalter für die Beschreibung dieser Berufserfahrung.",
+    current: false,
+  },
+  {
+    id: "exp-6",
+    company: "ARBEITGEBER",
+    role: "ROLLENBEZEICHNUNG",
+    location: "ORT",
+    startDate: "JJJJ",
+    endDate: "JJJJ",
+    description: "Platzhalter für die Beschreibung dieser Berufserfahrung.",
+    current: false,
+  },
 ];
 
 export const education: Education[] = [
@@ -82,6 +112,8 @@ export const languages: Language[] = [
   { language: "DEUTSCH", proficiency: "Muttersprache" },
   { language: "ENGLISCH", proficiency: "C1 Niveau" },
   { language: "FRANZÖSISCH", proficiency: "B1 Niveau" },
+  { language: "SPRACHE 1", proficiency: "Niveau" },
+  { language: "SPRACHE 2", proficiency: "Niveau" },
 ];
 
 export const skillCategories: SkillCategory[] = [
@@ -96,5 +128,17 @@ export const skillCategories: SkillCategory[] = [
   {
     category: "Leadership & Consulting",
     skills: "Workshop Facilitation, Client Relations, Cross-functional Leadership, Mentorship, Executive Presentations",
+  },
+  {
+    category: "KATEGORIE 1",
+    skills: "Skill, Skill, Skill",
+  },
+  {
+    category: "KATEGORIE 2",
+    skills: "Skill, Skill, Skill",
+  },
+  {
+    category: "KATEGORIE 3",
+    skills: "Skill, Skill, Skill",
   },
 ];
